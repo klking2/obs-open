@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>開啟 Obsidian 筆記</title>
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#191919;color:#eaeaea;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+    .card{max-width:420px;padding:24px 28px;border-radius:14px;background:#242424;border:1px solid #333;text-align:center}
+    h1{font-size:18px;margin:0 0 10px}
+    p{font-size:14px;color:#aaa;margin:0 0 18px;line-height:1.5}
+    a.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:#2f6f4e;color:#fff;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">正在喚醒 Obsidian…</h1>
+    <p id="desc">網址 # 後方路徑僅於本機瀏覽器內解析，不會傳送至任何伺服器。</p>
+    <a id="open-btn" class="btn" href="#">🚀 手動開啟 Obsidian</a>
+  </div>
+  <script>
+    (function () {
+      var raw = (window.location.hash || "").slice(1);
+      var btn = document.getElementById("open-btn");
+      var title = document.getElementById("title");
+      var desc = document.getElementById("desc");
+      if (/^(open|search)\?/.test(raw)) {
+        var target = "obsidian://" + raw;
+        btn.href = target;
+        window.location.replace(target);
+        setTimeout(function () { try { window.close(); } catch (e) {} }, 700);
+      } else {
+        title.textContent = "Obsidian 跳轉器就緒";
+        desc.textContent = "請使用 #open?vault=...&file=... 或 #search?vault=...&query=... 格式。";
+        btn.style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>
